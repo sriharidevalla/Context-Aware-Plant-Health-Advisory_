@@ -1,0 +1,196 @@
+@tailwind base;
+
+/* Add warning color token */
+@tailwind components;
+@tailwind utilities;
+
+/* Plant Health Advisory - Agricultural Design System */
+
+@layer base {
+  :root {
+    /* Primary - Deep Forest Green */
+    --primary: 142 50% 28%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Light Sage */
+    --secondary: 138 30% 94%;
+    --secondary-foreground: 142 50% 20%;
+    
+    /* Background - Warm Cream */
+    --background: 45 40% 98%;
+    --foreground: 142 40% 15%;
+    
+    /* Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 142 40% 15%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 142 40% 15%;
+    
+    /* Muted - Soft Green Gray */
+    --muted: 138 20% 92%;
+    --muted-foreground: 142 20% 40%;
+    
+    /* Accent - Warm Sage */
+    --accent: 138 35% 90%;
+    --accent-foreground: 142 50% 20%;
+    
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Warning - for symptoms, alerts */
+    --warning: 45 93% 47%;
+    --success: 142 71% 45%;
+    
+    /* Borders */
+    --border: 138 20% 88%;
+    --input: 138 20% 88%;
+    --ring: 142 50% 28%;
+    
+    /* Radius */
+    --radius: 0.75rem;
+    
+    /* Custom Colors */
+    --leaf-green: 142 50% 35%;
+    --leaf-light: 142 40% 45%;
+    --earth-brown: 30 30% 35%;
+    --harvest-gold: 42 80% 55%;
+    --soft-cream: 45 40% 96%;
+    --sage-mist: 138 25% 95%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(138 25% 95%) 0%, hsl(45 40% 98%) 50%, hsl(0 0% 100%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(138 20% 98%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(142 50% 28%) 0%, hsl(142 40% 38%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsla(142, 30%, 20%, 0.08);
+    --shadow-medium: 0 8px 30px -8px hsla(142, 30%, 20%, 0.12);
+    --shadow-elevated: 0 16px 50px -12px hsla(142, 30%, 20%, 0.15);
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 142 50% 40%;
+  }
+
+  .dark {
+    --primary: 142 45% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 142 20% 20%;
+    --secondary-foreground: 138 30% 90%;
+    
+    --background: 142 20% 8%;
+    --foreground: 138 20% 95%;
+    
+    --card: 142 20% 12%;
+    --card-foreground: 138 20% 95%;
+    
+    --popover: 142 20% 12%;
+    --popover-foreground: 138 20% 95%;
+    
+    --muted: 142 20% 18%;
+    --muted-foreground: 138 15% 65%;
+    
+    --accent: 142 25% 22%;
+    --accent-foreground: 138 30% 90%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --warning: 45 93% 58%;
+    --success: 142 71% 50%;
+    
+    --border: 142 20% 20%;
+    --input: 142 20% 20%;
+    --ring: 142 45% 45%;
+    
+    --sidebar-background: 142 20% 10%;
+    --sidebar-foreground: 138 20% 90%;
+    --sidebar-primary: 142 45% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 142 20% 18%;
+    --sidebar-accent-foreground: 138 20% 90%;
+    --sidebar-border: 142 20% 18%;
+    --sidebar-ring: 142 45% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer components {
+  .section-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground text-sm font-medium;
+  }
+  
+  .feature-card {
+    @apply bg-card rounded-2xl p-6 shadow-soft border border-border/50 hover:shadow-medium transition-all duration-300 hover:-translate-y-1;
+  }
+  
+  .upload-zone {
+    @apply border-2 border-dashed border-border rounded-2xl p-8 bg-card hover:border-primary/50 hover:bg-accent/30 transition-all duration-300 cursor-pointer;
+  }
+  
+  .result-card {
+    @apply bg-card rounded-2xl p-6 shadow-soft border border-border/50;
+  }
+  
+  .step-icon {
+    @apply w-14 h-14 rounded-full bg-accent flex items-center justify-center text-primary;
+  }
+  
+  .step-number {
+    @apply absolute -top-2 -left-2 w-7 h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center;
+  }
+  
+  .chat-bubble-user {
+    @apply bg-primary text-primary-foreground rounded-2xl rounded-br-md px-4 py-3;
+  }
+  
+  .chat-bubble-ai {
+    @apply bg-accent text-accent-foreground rounded-2xl rounded-bl-md px-4 py-3;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-leaf-light;
+  }
+  
+  .bg-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+}
